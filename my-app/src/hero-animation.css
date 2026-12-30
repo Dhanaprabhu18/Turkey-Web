@@ -1,0 +1,239 @@
+
+/* HERO LAYOUT */
+
+.hero-layout {
+  width: 100%;
+  max-width: 1350px;
+  min-height: 620px;
+  margin: auto;
+  padding: 50px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+  flex: 1;
+  max-width: 650px;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-tag {
+  display: inline-block;
+  color: #26a66a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero-content h1 {
+  font-size: clamp(35px, 4vw, 58px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.hero-content h1 span {
+  color: #24a66a;
+}
+
+.hero-content p {
+  max-width: 520px;
+  line-height: 1.8;
+  margin-top: 22px;
+}
+
+/* HERO IMAGE AREA */
+
+.hero-visual {
+  flex: 0 0 42%;
+  max-width: 480px;
+  min-width: 0;
+  height: 390px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* INVERTER IMAGE */
+
+.exide-floating {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 370px;
+  max-height: 280px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 20px rgba(0, 40, 80, 0.2));
+  animation: exideFloat 4s ease-in-out infinite;
+}
+
+/* GLOW EFFECT */
+
+.inverter-glow {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: rgba(40, 190, 255, 0.20);
+  filter: blur(55px);
+  z-index: 0;
+  animation: inverterGlow 4s ease-in-out infinite alternate;
+}
+
+/* ENERGY RING */
+
+.inverter-ring {
+  position: absolute;
+  width: 300px;
+  height: 105px;
+  border: 2px solid rgba(40, 190, 255, 0.55);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  box-shadow: 0 0 18px rgba(40, 190, 255, 0.25);
+  z-index: 1;
+  animation: ringRotate 7s linear infinite;
+}
+
+/* CAPTION */
+
+.inverter-caption {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #168b60;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes exideFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateY(-17px) rotate(1deg);
+  }
+}
+
+/* GLOW ANIMATION */
+
+@keyframes inverterGlow {
+  from {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* RING ANIMATION */
+
+@keyframes ringRotate {
+  from {
+    transform: rotate(-12deg);
+  }
+
+  to {
+    transform: rotate(348deg);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero-layout {
+    gap: 10px;
+    padding: 40px 4%;
+  }
+
+  .hero-visual {
+    flex-basis: 40%;
+    height: 330px;
+  }
+
+  .exide-floating {
+    max-width: 290px;
+  }
+
+  .inverter-ring {
+    width: 230px;
+    height: 85px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .hero-layout {
+    flex-direction: column;
+    text-align: center;
+    padding: 65px 5% 35px;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-content p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-bottom-text {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    flex: none;
+    width: 100%;
+    height: 270px;
+    max-width: 360px;
+  }
+
+  .exide-floating {
+    max-width: 260px;
+    max-height: 210px;
+  }
+
+  .inverter-ring {
+    width: 220px;
+    height: 75px;
+  }
+
+  .inverter-caption {
+    bottom: 5px;
+  }
+}
+
+/* REDUCE MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .exide-floating,
+  .inverter-glow,
+  .inverter-ring {
+    animation: none;
+  }
+}
