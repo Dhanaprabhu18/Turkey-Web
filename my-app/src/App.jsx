@@ -22,7 +22,7 @@ import SolarWaterHeater150 from "./assets/solar water heater-150L.png";
 import SolarWaterHeater200 from "./assets/solar water heater-200L.png";
 import SolarWaterHeater250 from "./assets/Solar Water Heater-250L.png";
 import SolarWaterHeater300 from "./assets/Solar Water Heater-300L.png";
-import SolarWaterHeater500 from "./assets/Solar water heater-500L.png";
+import SolarWaterHeater500 from "./assets/Solar water Heater-500L.png";
 
 import "./index.css";
 import "./solar-product-view.css";
