@@ -1,11 +1,9 @@
 
 
 import React from "react";
-import "./About2.css";
+import "./about.css";
 
-// =============================================
-// LOAD IMAGES FROM SRC/ASSETS
-// =============================================
+
 
 const assetImages = import.meta.glob(
   "./assets/*.{png,jpg,jpeg,webp}",
